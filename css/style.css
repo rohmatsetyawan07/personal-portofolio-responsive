@@ -1,0 +1,767 @@
+/* ==========================================================================
+   PERSONAL PORTFOLIO — ROHMAT SETYAWAN SUSANTO
+   Pendekatan: Mobile-First Responsive Web Design (Pertemuan 07)
+   Breakpoint:
+     - Default (Mobile)  : < 768px   (1 kolom, menu hamburger)
+     - Tablet            : >= 768px  (2 kolom, navigasi horizontal)
+     - Desktop           : >= 1024px (3 kolom, hero 2 kolom)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VARIABEL WARNA, TIPOGRAFI, DAN RESET DASAR
+   Tema: Biru profesional, sedikit dark navy, dan permukaan bersih
+   -------------------------------------------------------------------------- */
+:root {
+  /* Warna Dark Navy (Header, Hero, Footer) */
+  --bg-dark: #0b1324;
+  --bg-dark-elevated: #121e36;
+  --border-dark: #1f3154;
+
+  /* Warna Permukaan Bersih (Konten Utama) */
+  --bg-light: #ffffff;
+  --bg-surface: #f8fafc;
+  --border-light: #e2e8f0;
+
+  /* Aksen Biru */
+  --blue-primary: #2563eb;
+  --blue-hover: #1d4ed8;
+  --blue-soft: #eff6ff;
+  --blue-soft-border: #bfdbfe;
+  --blue-light-text: #93c5fd;
+
+  /* Warna Teks */
+  --text-dark: #0f172a;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --text-on-dark: #f8fafc;
+  --text-on-dark-muted: #cbd5e1;
+
+  /* Tipografi & Ukuran: Montserrat (Heading) & Poppins (Body/UI) */
+  --font-heading: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --header-height: 68px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--text-body);
+  background-color: var(--bg-light);
+  overflow-x: hidden;
+}
+
+/* Prinsip Flexible Images (Slide 06 & 11): gambar tidak melebihi kontainer */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+}
+
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. LAYOUT DASAR — MOBILE FIRST (< 768px)
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.section {
+  padding: 64px 0;
+  background-color: var(--bg-light);
+}
+
+.section-alt {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.section-header {
+  margin-bottom: 32px;
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--blue-primary);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: 1.65rem;
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  margin-top: 10px;
+  color: var(--text-muted);
+  max-width: 640px;
+}
+
+/* --- Tombol --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--blue-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--blue-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-on-dark);
+  border-color: var(--border-dark);
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  background-color: var(--bg-dark-elevated);
+  border-color: var(--blue-primary);
+}
+
+/* --- HEADER & NAVIGASI (Flexbox 1 Dimensi) --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-dark);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.navbar {
+  min-height: var(--header-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-on-dark);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background-color: var(--blue-primary);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Tombol Hamburger Mobile */
+.nav-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  background-color: var(--bg-dark-elevated);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-on-dark);
+  border-radius: 2px;
+}
+
+/* Menu Mobile: tersembunyi secara default, tampil vertikal saat .open */
+.nav-menu {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0 16px;
+  border-top: 1px solid var(--border-dark);
+}
+
+.nav-menu.open {
+  display: flex;
+}
+
+.nav-link {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-on-dark-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffffff;
+  background-color: var(--bg-dark-elevated);
+}
+
+.nav-link-cta {
+  color: #ffffff;
+  background-color: var(--blue-primary);
+  text-align: center;
+  margin-top: 4px;
+}
+
+.nav-link-cta:hover,
+.nav-link-cta.active {
+  background-color: var(--blue-hover);
+}
+
+/* --- HERO / HOME (Dark Navy Bersih, 1 Kolom di Mobile) --- */
+.hero {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+  padding: 52px 0 64px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--blue-light-text);
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  font-size: 2rem;
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.hero-role {
+  margin-top: 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--blue-light-text);
+}
+
+.hero-description {
+  margin-top: 16px;
+  color: var(--text-on-dark-muted);
+  max-width: 560px;
+}
+
+.hero-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-actions .btn {
+  flex: 1 1 160px;
+}
+
+.hero-media {
+  max-width: 340px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.profile-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-dark);
+  background-color: var(--bg-dark-elevated);
+}
+
+.profile-img {
+  width: 100%;
+  aspect-ratio: 8 / 9;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* --- ABOUT ME (1 Kolom di Mobile) --- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.about-story {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lead-text {
+  font-size: 1.08rem;
+  color: var(--text-dark);
+}
+
+.about-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--blue-primary);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.about-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.info-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.info-item dt {
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.info-item dd {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.ipk-badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--blue-soft);
+  color: var(--blue-hover);
+  border: 1px solid var(--blue-soft-border);
+}
+
+/* --- KARTU UMUM (SKILLS & PROJECTS — CSS Grid Mobile-First: 1 Kolom) --- */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--blue-primary);
+  transform: translateY(-2px);
+}
+
+/* Skill Card */
+.skill-card {
+  padding: 24px;
+  gap: 12px;
+}
+
+.card-accent {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--blue-primary);
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.card-text {
+  font-size: 0.94rem;
+  color: var(--text-body);
+}
+
+/* Tag / Badge Tech Stack (Flexbox wrap agar otomatis turun baris di layar sempit) */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.tag {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--blue-soft);
+  color: var(--blue-hover);
+  border: 1px solid var(--blue-soft-border);
+}
+
+/* Project Card */
+.project-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 10px;
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  background-color: var(--bg-dark);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  transition: transform 0.25s ease;
+}
+
+.project-thumb:hover img,
+.project-thumb:focus-visible img {
+  transform: scale(1.03);
+}
+
+.project-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.project-category {
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue-primary);
+}
+
+/* --- MODAL PRATINJAU GAMBAR PROYEK (LIGHTBOX) --- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(11, 19, 36, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-dialog {
+  width: 100%;
+  max-width: 960px;
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.lightbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-dark);
+  color: var(--text-on-dark);
+}
+
+.lightbox-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.lightbox-close {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-dark-elevated);
+  color: var(--text-on-dark);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  border-color: var(--blue-primary);
+}
+
+.lightbox-body {
+  padding: 12px;
+  background-color: #070d19;
+}
+
+.lightbox-body img {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+}
+
+/* --- FOOTER (Flexbox) --- */
+.site-footer {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark-muted);
+  border-top: 1px solid var(--border-dark);
+  padding: 28px 0;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.88rem;
+}
+
+.footer-copy strong {
+  color: #ffffff;
+}
+
+.footer-top {
+  color: var(--blue-light-text);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.footer-top:hover {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   3. BREAKPOINT TABLET (min-width: 768px)
+   Perubahan:
+   - Navigasi tampil horizontal (tombol hamburger disembunyikan)
+   - Grid Skills & Projects berubah menjadi 2 kolom
+   - Footer sejajar kiri-kanan
+   ========================================================================== */
+@media (min-width: 768px) {
+  .container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .section {
+    padding: 80px 0;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  /* Navigasi Horizontal dengan Flexbox */
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-menu {
+    display: flex;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border-top: none;
+  }
+
+  .nav-link {
+    padding: 8px 14px;
+  }
+
+  .nav-link-cta {
+    margin-top: 0;
+    margin-left: 6px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 72px 0 80px;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-actions .btn {
+    flex: 0 0 auto;
+  }
+
+  /* Grid 2 Kolom untuk Tablet (Slide 16) */
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .footer-content {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* ==========================================================================
+   4. BREAKPOINT DESKTOP (min-width: 1024px)
+   Perubahan:
+   - Hero menjadi 2 kolom (konten kiri 1.25fr, foto kanan 0.75fr)
+   - About Me menjadi 2 kolom (cerita + ringkasan akademik)
+   - Grid Skills & Projects menjadi 3 kolom (Slide 16)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .hero {
+    padding: 88px 0 96px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 56px;
+  }
+
+  .hero-title {
+    font-size: 3rem;
+  }
+
+  .hero-media {
+    max-width: 360px;
+    margin: 0 0 0 auto;
+  }
+
+  .about-grid {
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: 48px;
+  }
+
+  /* Grid 3 Kolom untuk Desktop (Slide 16) */
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

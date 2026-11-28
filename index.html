@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <!-- Meta Viewport: wajib agar lebar layout mengikuti lebar layar perangkat (Slide 07) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio pribadi Rohmat Setyawan Susanto - Mahasiswa Teknik Informatika Universitas Muhammadiyah Jakarta, Web Developer dan Multimedia.">
+  <title>Rohmat Setyawan Susanto — Personal Portfolio</title>
+
+  <!-- Google Fonts: Montserrat (heading) & Poppins (body) dengan fallback font sistem -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS dipanggil di dalam head (Slide 15) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       HEADER & NAVIGASI (Semantik: <header> dan <nav>)
+       Layout 1 dimensi menggunakan Flexbox
+  ========================================================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="#home" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18"></path>
+            <path d="M12 3a13.5 13.5 0 0 1 0 18"></path>
+            <path d="M12 3a13.5 13.5 0 0 0 0 18"></path>
+          </svg>
+        </span>
+        <span class="brand-name">Web Profile</span>
+      </a>
+
+      <!-- Tombol menu hamburger (hanya tampil pada layar Mobile < 768px) -->
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Buka menu navigasi"
+        aria-controls="navMenu"
+        aria-expanded="false"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <!-- Daftar tautan navigasi (ID cocok dengan target section) -->
+      <nav class="nav-menu" id="navMenu" aria-label="Navigasi utama">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About Me</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link nav-link-cta">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         BAGIAN 1: HOME (Nama, foto profil, dan deskripsi singkat)
+    ========================================================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">TEKNIK INFORMATIKA • UNIVERSITAS MUHAMMADIYAH JAKARTA</p>
+          <h1 class="hero-title">Rohmat Setyawan Susanto</h1>
+          <p class="hero-role">Mahasiswa Teknik Informatika — Web Developer &amp; Multimedia</p>
+          <p class="hero-description">
+            Saya merancang dan membangun aplikasi web yang terstruktur, cepat, dan mudah digunakan,
+            memadukan pengembangan sisi kode dengan pendekatan visual dari bidang multimedia.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Lihat Proyek</a>
+            <a href="#about" class="btn btn-outline">Tentang Saya</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <figure class="profile-frame">
+            <img
+              src="img/FotoRohmat.jpeg"
+              alt="Foto profil Rohmat Setyawan Susanto"
+              class="profile-img"
+              width="480"
+              height="540"
+            >
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 2: ABOUT ME (Profil, latar belakang, dan IPK)
+    ========================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">01 / ABOUT ME</span>
+          <h2 class="section-title">Profil &amp; Latar Belakang</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story">
+            <p class="lead-text">
+              Saya adalah mahasiswa semester 5 Program Studi Teknik Informatika di
+              <strong>Universitas Muhammadiyah Jakarta</strong> dengan IPK <strong>3.50</strong> serta
+              latar belakang di bidang <strong>Web Development</strong> dan <strong>Multimedia</strong>.
+            </p>
+            <p>
+              Ketertarikan utama saya berada pada pengembangan aplikasi web — mulai dari merancang
+              tampilan antarmuka yang bersih hingga membangun sistem backend dan basis data yang rapi.
+              Latar belakang multimedia membantu saya menjaga keterbacaan visual, konsistensi tata letak,
+              serta kenyamanan pengguna di berbagai ukuran layar.
+            </p>
+          </div>
+
+          <aside class="about-card" aria-label="Ringkasan akademik">
+            <h3 class="about-card-title">Ringkasan Akademik</h3>
+            <dl class="info-list">
+              <div class="info-item">
+                <dt>Nama</dt>
+                <dd>Rohmat Setyawan Susanto</dd>
+              </div>
+              <div class="info-item">
+                <dt>Kampus</dt>
+                <dd>Universitas Muhammadiyah Jakarta</dd>
+              </div>
+              <div class="info-item">
+                <dt>Program Studi</dt>
+                <dd>Teknik Informatika (Semester 5)</dd>
+              </div>
+              <div class="info-item">
+                <dt>IPK</dt>
+                <dd><span class="ipk-badge">3.50 / 4.00</span></dd>
+              </div>
+              <div class="info-item">
+                <dt>Minat Utama</dt>
+                <dd>Web Development &amp; Multimedia</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 3: SKILLS (Daftar kemampuan)
+         CSS Grid: 1 kolom (Mobile) -> 2 kolom (Tablet) -> 3 kolom (Desktop)
+    ========================================================== -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">02 / SKILLS</span>
+          <h2 class="section-title">Daftar Kemampuan</h2>
+          <p class="section-subtitle">
+            Teknologi pengembangan web, framework modern, basis data, dan perangkat desain multimedia yang saya kuasai.
+          </p>
+        </div>
+
+        <div class="card-grid skills-grid">
+          <!-- Kategori 1: Bahasa & Web -->
+          <article class="card skill-card">
+            <div class="card-accent"></div>
+            <h3 class="card-title">Web &amp; Pemrograman</h3>
+            <p class="card-text">
+              Membangun struktur halaman semantik, tata letak responsif, interaksi antarmuka, dan logika backend.
+            </p>
+            <ul class="tag-list" aria-label="Skill Web dan Pemrograman">
+              <li class="tag">HTML</li>
+              <li class="tag">CSS</li>
+              <li class="tag">JavaScript</li>
+              <li class="tag">TypeScript</li>
+              <li class="tag">PHP</li>
+              <li class="tag">Python</li>
+            </ul>
+          </article>
+
+          <!-- Kategori 2: Framework & Database -->
+          <article class="card skill-card">
+            <div class="card-accent"></div>
+            <h3 class="card-title">Framework, Runtime &amp; Database</h3>
+            <p class="card-text">
+              Pengembangan aplikasi web menggunakan ekosistem PHP maupun JavaScript modern serta database relasional.
+            </p>
+            <ul class="tag-list" aria-label="Skill Framework dan Database">
+              <li class="tag">Node.js</li>
+              <li class="tag">Next.js</li>
+              <li class="tag">React</li>
+              <li class="tag">Laravel</li>
+              <li class="tag">CodeIgniter</li>
+              <li class="tag">WordPress</li>
+              <li class="tag">MySQL</li>
+              <li class="tag">PostgreSQL</li>
+            </ul>
+          </article>
+
+          <!-- Kategori 3: UI/UX & Multimedia -->
+          <article class="card skill-card">
+            <div class="card-accent"></div>
+            <h3 class="card-title">UI/UX &amp; Multimedia</h3>
+            <p class="card-text">
+              Perancangan antarmuka, aset grafis, ilustrasi vektor, serta pengolahan visual dan motion untuk kebutuhan digital.
+            </p>
+            <ul class="tag-list" aria-label="Skill Desain dan Multimedia">
+              <li class="tag">Figma</li>
+              <li class="tag">Adobe Photoshop</li>
+              <li class="tag">Adobe Illustrator</li>
+              <li class="tag">Adobe After Effects</li>
+              <li class="tag">Canva</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 4: PROJECTS (3 proyek nyata)
+         CSS Grid: 1 kolom (Mobile) -> 2 kolom (Tablet) -> 3 kolom (Desktop)
+    ========================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">03 / PROJECTS</span>
+          <h2 class="section-title">Proyek yang Pernah Dikerjakan</h2>
+          <p class="section-subtitle">
+            Tiga proyek aplikasi web yang telah saya bangun. Klik gambar proyek untuk melihat pratinjau ukuran penuh.
+          </p>
+        </div>
+
+        <div class="card-grid projects-grid">
+          <!-- Proyek 1: Website E-Commerce -->
+          <article class="card project-card">
+            <button
+              type="button"
+              class="project-thumb"
+              data-preview-src="img/project-ecommerce.jpg"
+              data-preview-title="Website E-Commerce"
+              aria-label="Perbesar gambar proyek Website E-Commerce"
+            >
+              <img
+                src="img/project-ecommerce.jpg"
+                alt="Tampilan Website E-Commerce katalog produk instrumen penimbangan"
+                width="1024"
+                height="461"
+              >
+            </button>
+            <div class="project-body">
+              <span class="project-category">01 • E-Commerce</span>
+              <h3 class="card-title">Website E-Commerce</h3>
+              <p class="card-text">
+                Website katalog dan toko produk industri dengan tampilan produk unggulan, navigasi
+                kategori yang terstruktur, serta tata letak responsif untuk memudahkan pencarian produk.
+              </p>
+              <ul class="tag-list" aria-label="Teknologi Website E-Commerce">
+                <li class="tag">HTML</li>
+                <li class="tag">CSS</li>
+                <li class="tag">JS</li>
+                <li class="tag">PHP</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Proyek 2: Sistem Absensi Digital -->
+          <article class="card project-card">
+            <button
+              type="button"
+              class="project-thumb"
+              data-preview-src="img/project-absensi.jpg"
+              data-preview-title="Sistem Absensi Digital"
+              aria-label="Perbesar gambar proyek Sistem Absensi Digital"
+            >
+              <img
+                src="img/project-absensi.jpg"
+                alt="Tampilan dashboard Executive Overview Sistem Absensi Digital"
+                width="1024"
+                height="461"
+              >
+            </button>
+            <div class="project-body">
+              <span class="project-category">02 • Web Application</span>
+              <h3 class="card-title">Sistem Absensi Digital</h3>
+              <p class="card-text">
+                Dashboard monitoring presensi real-time dengan ringkasan kehadiran, status tepat
+                waktu, izin/cuti, direktori staf, serta cetak laporan resmi operasional.
+              </p>
+              <ul class="tag-list" aria-label="Teknologi Sistem Absensi Digital">
+                <li class="tag">HTML</li>
+                <li class="tag">JS</li>
+                <li class="tag">CSS</li>
+                <li class="tag">PHP</li>
+                <li class="tag">Python</li>
+                <li class="tag">MySQL</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Proyek 3: Aplikasi Point of Sale (POS) -->
+          <article class="card project-card">
+            <button
+              type="button"
+              class="project-thumb"
+              data-preview-src="img/project-pos.png"
+              data-preview-title="Aplikasi Point of Sale (POS)"
+              aria-label="Perbesar gambar proyek Aplikasi Point of Sale (POS)"
+            >
+              <img
+                src="img/project-pos.png"
+                alt="Tampilan aplikasi Point of Sale (POS) Kasir dan Pembukuan UMKM"
+                width="1024"
+                height="461"
+              >
+            </button>
+            <div class="project-body">
+              <span class="project-category">03 • Business System</span>
+              <h3 class="card-title">Aplikasi Point of Sale (POS)</h3>
+              <p class="card-text">
+                Sistem kasir dan pembukuan UMKM berbasis web yang mencakup transaksi POS, shift &amp;
+                closing, manajemen stok opname, buku kas, hingga laporan laba rugi secara real-time.
+              </p>
+              <ul class="tag-list" aria-label="Teknologi Aplikasi Point of Sale">
+                <li class="tag">Node.js</li>
+                <li class="tag">Next.js</li>
+                <li class="tag">React &amp; React DOM</li>
+                <li class="tag">TypeScript</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Pratinjau Gambar Proyek (Interaksi DOM JavaScript) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <h3 class="lightbox-title" id="lightboxTitle">Pratinjau Proyek</h3>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup pratinjau">&times;</button>
+      </div>
+      <div class="lightbox-body">
+        <img src="" alt="" id="lightboxImage">
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FOOTER (Informasi penutup)
+  ========================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p class="footer-copy">
+        &copy; 2026 <strong>Rohmat Setyawan Susanto</strong>. Teknik Informatika — Universitas Muhammadiyah Jakarta.
+      </p>
+      <a href="#home" class="footer-top">Kembali ke atas &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- JavaScript dipanggil sebelum penutup body agar DOM siap terlebih dahulu (Slide 15) -->
+  <script src="js/script.js"></script>
+</body>
+</html>
