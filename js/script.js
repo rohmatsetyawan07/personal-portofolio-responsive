@@ -1,13 +1,3 @@
-/* ==========================================================================
-   SCRIPT INTERAKSI DOM — PERSONAL PORTFOLIO
-   1. Toggle menu navigasi responsif (Hamburger Menu Mobile)
-   2. Penanda tautan navigasi aktif sesuai posisi scroll
-   3. Modal pratinjau gambar proyek (Lightbox) saat thumbnail diklik
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. NAVIGASI RESPONSIF (HAMBURGER MENU UNTUK MOBILE)
-   -------------------------------------------------------------------------- */
 const navToggle = document.getElementById("navToggle");
 const navMenu = document.getElementById("navMenu");
 const navLinks = document.querySelectorAll(".nav-link");
@@ -18,7 +8,6 @@ if (navToggle && navMenu) {
     navToggle.setAttribute("aria-expanded", String(isOpen));
   });
 
-  // Tutup menu otomatis saat pengguna memilih salah satu menu di layar mobile
   navLinks.forEach(function (link) {
     link.addEventListener("click", function () {
       navMenu.classList.remove("open");
@@ -27,9 +16,6 @@ if (navToggle && navMenu) {
   });
 }
 
-/* --------------------------------------------------------------------------
-   2. PENANDA MENU AKTIF SAAT SCROLL
-   -------------------------------------------------------------------------- */
 const sections = document.querySelectorAll("section[id]");
 
 function updateActiveNav() {
@@ -53,9 +39,6 @@ function updateActiveNav() {
 
 window.addEventListener("scroll", updateActiveNav);
 
-/* --------------------------------------------------------------------------
-   3. MODAL PRATINJAU GAMBAR PROYEK (DOM & EVENT)
-   -------------------------------------------------------------------------- */
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
 const lightboxTitle = document.getElementById("lightboxTitle");
@@ -82,14 +65,12 @@ if (lightbox && lightboxImage && lightboxTitle && lightboxClose) {
 
   lightboxClose.addEventListener("click", closeLightbox);
 
-  // Tutup modal jika pengguna klik area gelap di luar kotak dialog
   lightbox.addEventListener("click", function (event) {
     if (event.target === lightbox) {
       closeLightbox();
     }
   });
 
-  // Tutup modal dengan tombol Escape pada keyboard
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && !lightbox.hidden) {
       closeLightbox();

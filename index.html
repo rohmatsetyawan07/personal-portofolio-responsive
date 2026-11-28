@@ -2,25 +2,18 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <!-- Meta Viewport: wajib agar lebar layout mengikuti lebar layar perangkat (Slide 07) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portofolio pribadi Rohmat Setyawan Susanto - Mahasiswa Teknik Informatika Universitas Muhammadiyah Jakarta, Web Developer dan Multimedia.">
   <title>Rohmat Setyawan Susanto — Personal Portfolio</title>
 
-  <!-- Google Fonts: Montserrat (heading) & Poppins (body) dengan fallback font sistem -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- CSS dipanggil di dalam head (Slide 15) -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- =========================================================
-       HEADER & NAVIGASI (Semantik: <header> dan <nav>)
-       Layout 1 dimensi menggunakan Flexbox
-  ========================================================== -->
   <header class="site-header">
     <div class="container navbar">
       <a href="#home" class="brand">
@@ -35,7 +28,6 @@
         <span class="brand-name">Web Profile</span>
       </a>
 
-      <!-- Tombol menu hamburger (hanya tampil pada layar Mobile < 768px) -->
       <button
         type="button"
         class="nav-toggle"
@@ -49,7 +41,6 @@
         <span class="nav-toggle-bar"></span>
       </button>
 
-      <!-- Daftar tautan navigasi (ID cocok dengan target section) -->
       <nav class="nav-menu" id="navMenu" aria-label="Navigasi utama">
         <a href="#home" class="nav-link active">Home</a>
         <a href="#about" class="nav-link">About Me</a>
@@ -61,9 +52,6 @@
 
   <main>
 
-    <!-- =========================================================
-         BAGIAN 1: HOME (Nama, foto profil, dan deskripsi singkat)
-    ========================================================== -->
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div class="hero-content">
@@ -95,9 +83,6 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         BAGIAN 2: ABOUT ME (Profil, latar belakang, dan IPK)
-    ========================================================== -->
     <section class="section" id="about">
       <div class="container">
         <div class="section-header">
@@ -149,10 +134,6 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         BAGIAN 3: SKILLS (Daftar kemampuan)
-         CSS Grid: 1 kolom (Mobile) -> 2 kolom (Tablet) -> 3 kolom (Desktop)
-    ========================================================== -->
     <section class="section section-alt" id="skills">
       <div class="container">
         <div class="section-header">
@@ -164,7 +145,6 @@
         </div>
 
         <div class="card-grid skills-grid">
-          <!-- Kategori 1: Bahasa & Web -->
           <article class="card skill-card">
             <div class="card-accent"></div>
             <h3 class="card-title">Web &amp; Pemrograman</h3>
@@ -181,7 +161,6 @@
             </ul>
           </article>
 
-          <!-- Kategori 2: Framework & Database -->
           <article class="card skill-card">
             <div class="card-accent"></div>
             <h3 class="card-title">Framework, Runtime &amp; Database</h3>
@@ -200,7 +179,6 @@
             </ul>
           </article>
 
-          <!-- Kategori 3: UI/UX & Multimedia -->
           <article class="card skill-card">
             <div class="card-accent"></div>
             <h3 class="card-title">UI/UX &amp; Multimedia</h3>
@@ -219,10 +197,6 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         BAGIAN 4: PROJECTS (3 proyek nyata)
-         CSS Grid: 1 kolom (Mobile) -> 2 kolom (Tablet) -> 3 kolom (Desktop)
-    ========================================================== -->
     <section class="section" id="projects">
       <div class="container">
         <div class="section-header">
@@ -234,7 +208,6 @@
         </div>
 
         <div class="card-grid projects-grid">
-          <!-- Proyek 1: Website E-Commerce -->
           <article class="card project-card">
             <button
               type="button"
@@ -266,7 +239,6 @@
             </div>
           </article>
 
-          <!-- Proyek 2: Sistem Absensi Digital -->
           <article class="card project-card">
             <button
               type="button"
@@ -300,7 +272,6 @@
             </div>
           </article>
 
-          <!-- Proyek 3: Aplikasi Point of Sale (POS) -->
           <article class="card project-card">
             <button
               type="button"
@@ -337,7 +308,6 @@
 
   </main>
 
-  <!-- Modal Pratinjau Gambar Proyek (Interaksi DOM JavaScript) -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
     <div class="lightbox-dialog">
       <div class="lightbox-header">
@@ -350,9 +320,6 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       FOOTER (Informasi penutup)
-  ========================================================== -->
   <footer class="site-footer">
     <div class="container footer-content">
       <p class="footer-copy">
@@ -362,7 +329,6 @@
     </div>
   </footer>
 
-  <!-- JavaScript dipanggil sebelum penutup body agar DOM siap terlebih dahulu (Slide 15) -->
   <script src="js/script.js"></script>
 </body>
 </html>
